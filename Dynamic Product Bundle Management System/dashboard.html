@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dashboard | Dynamic Product Bundle System</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <!-- Google Fonts: Open Sans (Sans-Serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Inline preview image style (dashboard.css এ যোগ না করলেও চলবে) */
+        #formImagePreview {
+            width: 64px;
+            height: 64px;
+            border-radius: 6px;
+            object-fit: cover;
+            border: 1px solid #E7E5E4;
+            display: block;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand-logo" aria-label="COMBO Homepage">
+                <span class="logo-text">COMBO</span>
+            </a>
+
+            <nav class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link">Shop</a></li>
+                    <li><a href="index.html#builder" class="nav-link">Bundle Builder</a></li>
+                    <li><a href="dashboard.html" class="nav-link active-pill">My Dashboard</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="index.html" class="icon-btn" title="Back to Store">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    </svg>
+                </a>
+                <button type="button" class="btn-dash-logout" id="logoutBtn"
+                    style="color: #18181B; border: 1px solid #E7E5E4; padding: 8px 16px;">
+                    Sign Out
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dashboard View -->
+    <main class="dashboard-layout">
+
+        <!-- 1. Top Welcome Banner -->
+        <section class="dash-welcome-card">
+            <div class="dash-user-info">
+                <div class="dash-avatar" id="userAvatar">CS</div>
+                <div class="dash-greeting">
+                    <h1>Welcome back, <span id="userName">Chad Sultan</span>!</h1>
+                    <p id="userEmail">user@techburn.com &bull; Dhaka, Bangladesh</p>
+                    <span class="dash-user-badge">VIP BUNDLE CLUB MEMBER</span>
+                </div>
+            </div>
+            <div class="dash-welcome-actions">
+                <a href="index.html#builder" class="btn-dash-action">
+                    <span>+ Build New Bundle</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- 2. Stats Grid -->
+        <section class="dash-stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">📦</div>
+                <div class="stat-data">
+                    <h3 id="statTotalOrders">3</h3>
+                    <p>Total Bundle Orders</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">💰</div>
+                <div class="stat-data">
+                    <h3>৳ 1,420</h3>
+                    <p>Total Bundle Savings</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🎨</div>
+                <div class="stat-data">
+                    <h3>5</h3>
+                    <p>Custom Combos Built</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🌟</div>
+                <div class="stat-data">
+                    <h3>8% Tier</h3>
+                    <p>Active Discount Rate</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Main Dashboard Panels -->
+        <div class="dash-content-grid">
+
+            <!-- Left Panel: Recent Bundle Orders -->
+            <section class="dash-panel">
+                <div class="dash-panel-header">
+                    <h2 class="dash-panel-title">Recent Bundle Orders</h2>
+                    <span style="font-size: 14px; color: #71717A;">Real-time tracking</span>
+                </div>
+
+                <div style="overflow-x: auto;">
+                    <table class="order-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Bundle Set</th>
+                                <th>Details</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTableBody">
+                            <tr>
+                                <td><span class="order-id-badge">#ORD-9281</span></td>
+                                <td><strong>Men's Full Combo</strong></td>
+                                <td>Shirt (Maroon, L) + T-Shirt (White) + Pant (Maroon)</td>
+                                <td><strong>৳ 2,990</strong></td>
+                                <td><span class="status-badge delivered">Delivered</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="order-id-badge">#ORD-8430</span></td>
+                                <td><strong>Smart Casual Duo</strong></td>
+                                <td>Oxford Shirt (Navy, XL) + Chino Pant (Khaki, 34)</td>
+                                <td><strong>৳ 2,375</strong></td>
+                                <td><span class="status-badge processing">Processing</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="order-id-badge">#ORD-7195</span></td>
+                                <td><strong>Weekend Essentials</strong></td>
+                                <td>Classic Crewneck T-Shirt (Black, M)</td>
+                                <td><strong>৳ 750</strong></td>
+                                <td><span class="status-badge delivered">Delivered</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Right Panel: Saved Combos & Profile -->
+            <section class="dash-panel">
+                <div class="dash-panel-header">
+                    <h2 class="dash-panel-title">Saved Combos</h2>
+                    <a href="index.html#builder" style="font-size: 14px; color: #6B1426; font-weight: 700;">+ New</a>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 14px;">
+                    <!-- Saved Combo 1 -->
+                    <div class="saved-combo-item">
+                        <div class="saved-combo-header">
+                            <h4>Executive Wine Set</h4>
+                            <span style="font-size: 12px; font-weight: 700; color: #6B1426;">8% OFF</span>
+                        </div>
+                        <p class="saved-combo-details">
+                            Maroon Oxford Shirt (Full Sleeve, L) &bull; White Crewneck Tee (Round Neck) &bull; Maroon
+                            Chino Pant (Slim Fit)
+                        </p>
+                        <div class="saved-combo-footer">
+                            <span class="saved-combo-price">৳ 2,990</span>
+                            <a href="index.html#builder" class="btn-reorder">Reorder Combo</a>
+                        </div>
+                    </div>
+
+                    <!-- Saved Combo 2 -->
+                    <div class="saved-combo-item">
+                        <div class="saved-combo-header">
+                            <h4>Navy &amp; Khaki Duo</h4>
+                            <span style="font-size: 12px; font-weight: 700; color: #6B1426;">5% OFF</span>
+                        </div>
+                        <p class="saved-combo-details">
+                            Navy Oxford Shirt (Half Sleeve, XL) &bull; Khaki Tailored Pant (Regular Fit)
+                        </p>
+                        <div class="saved-combo-footer">
+                            <span class="saved-combo-price">৳ 2,375</span>
+                            <a href="index.html#builder" class="btn-reorder">Reorder Combo</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Account Summary Box -->
+                <div
+                    style="padding: 16px; background-color: #FAFAF9; border-radius: 10px; border: 1px solid #E7E5E4; margin-top: 10px;">
+                    <h4 style="font-size: 15px; font-weight: 700; margin-bottom: 6px;">Default Shipping Address</h4>
+                    <p style="font-size: 14px; color: #71717A; line-height: 1.4;">
+                        House 42, Road 11, Banani, Dhaka-1213, Bangladesh<br>
+                        Phone: +880 1712-345678
+                    </p>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- ==============================================
+             4. ADMIN PRODUCT CATALOG MANAGEMENT 
+             ============================================== -->
+        <section class="dash-panel product-crud-section">
+            <div class="dash-panel-header">
+                <div>
+                    <h2 class="dash-panel-title">📦 Product Catalog &amp; Inventory Management</h2>
+                    <p style="font-size: 14px; color: #71717A; margin-top: 4px;">
+                        Admin Dashboard: Upload new items, update prices &amp; variants, or delete products.
+                    </p>
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span class="status-badge delivered" id="totalProductsBadge">4 Products Active</span>
+                    <button type="button" class="crud-btn-secondary" onclick="resetDefaultProducts()"
+                        title="Reset to default items">↺ Reset Defaults</button>
+                </div>
+            </div>
+
+            <div class="product-crud-grid">
+                <!-- LEFT: Upload / Edit Form -->
+                <div class="crud-form-card">
+                    <h3 id="crudFormHeading"
+                        style="font-size: 17px; font-weight: 700; color: #6B1426; margin-bottom: 16px;">
+                        ➕ Upload New Product
+                    </h3>
+
+                    <form id="productForm" onsubmit="handleProductSubmit(event)">
+                        <!-- Hidden index input to track Add (-1) vs Edit mode (>=0) -->
+                        <input type="hidden" id="editProductIndex" value="-1">
+
+                        <!-- Product Name -->
+                        <div class="form-group-crud">
+                            <label for="prodName" class="form-label-crud">Product Name *</label>
+                            <input type="text" id="prodName" class="crud-input" placeholder="e.g. Oxford Cotton Shirt"
+                                required>
+                        </div>
+
+                        <!-- Category & Price -->
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                            <div class="form-group-crud">
+                                <label for="prodCategory" class="form-label-crud">Category *</label>
+                                <select id="prodCategory" class="crud-input" required>
+                                    <option value="Shirt">Shirt</option>
+                                    <option value="T-shirt">T-shirt</option>
+                                    <option value="Pant">Pant</option>
+                                    <option value="Combo Set">Combo Set</option>
+                                </select>
+                            </div>
+                            <div class="form-group-crud">
+                                <label for="prodPrice" class="form-label-crud">Base Price (৳) *</label>
+                                <input type="number" id="prodPrice" class="crud-input" placeholder="1250" min="50"
+                                    step="10" required>
+                            </div>
+                        </div>
+
+                        <!-- Color & Stock Status -->
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                            <div class="form-group-crud">
+                                <label for="prodColor" class="form-label-crud">Color Variant *</label>
+                                <select id="prodColor" class="crud-input" required>
+                                    <option value="Maroon">Maroon</option>
+                                    <option value="Navy">Navy Blue</option>
+                                    <option value="Olive">Olive Green</option>
+                                    <option value="Black">Black</option>
+                                    <option value="White">White</option>
+                                    <option value="Beige">Beige</option>
+                                    <option value="Khaki">Khaki</option>
+                                </select>
+                            </div>
+                            <div class="form-group-crud">
+                                <label for="prodStock" class="form-label-crud">Stock Status *</label>
+                                <select id="prodStock" class="crud-input" required>
+                                    <option value="In Stock">In Stock</option>
+                                    <option value="Low Stock">Low Stock</option>
+                                    <option value="Out of Stock">Out of Stock</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Image Selector & Preview  (✅ FIXED) -->
+                        <div class="form-group-crud">
+                            <label for="prodImage" class="form-label-crud">Product Image</label>
+                            <input type="file" id="prodImage" class="crud-input" accept="image/*"
+                                onchange="previewSelectedImage()">
+                            <img id="formImagePreview" src="assets/images/shirt-maroon.jpg" alt="Preview">
+                        </div>
+
+                        <!-- Form Action Buttons -->
+                        <div style="display: flex; gap: 10px; margin-top: 14px;">
+                            <button type="submit" id="btnSubmitProduct" class="crud-btn-primary" style="flex: 1;">
+                                ➕ Upload Product
+                            </button>
+                            <button type="button" id="btnCancelEdit" class="crud-btn-secondary" style="display: none;"
+                                onclick="cancelProductEdit()">
+                                ✕ Cancel
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- RIGHT: Products Data Table -->
+                <div class="crud-table-card">
+                    <div style="overflow-x: auto;">
+                        <table class="order-table" id="productCrudTable">
+                            <thead>
+                                <tr>
+                                    <th style="width: 60px;">Image</th>
+                                    <th>Product Name</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Color</th>
+                                    <th>Status</th>
+                                    <th style="text-align: center; width: 150px;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productTableBody">
+                                <!-- Dynamic Rows Loaded from localStorage via JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // ==============================================================================
+        // 1. AUTHENTICATION GUARD
+        // ==============================================================================
+        let storedUser = localStorage.getItem("combo_auth_user");
+        if (!storedUser) {
+            alert("🔒 Access Restricted: Please sign in first to access your Dashboard!");
+            window.location.href = "login.html";
+        }
+
+        // ==============================================================================
+        // 2. DEFAULT CATALOG
+        // ==============================================================================
+        const DEFAULT_CATALOG = [
+            { name: "Premium Oxford Shirt", category: "Shirt", price: 1250, color: "Maroon", status: "In Stock", img: "assets/images/shirt-maroon.jpg" },
+            { name: "Classic Crewneck T-Shirt", category: "T-shirt", price: 750, color: "White", status: "In Stock", img: "assets/images/tshirt-white.jpg" },
+            { name: "Tailored Chino Pant", category: "Pant", price: 1250, color: "Maroon", status: "In Stock", img: "assets/images/pant-maroon.jpg" },
+            { name: "Smart Oxford Shirt Navy", category: "Shirt", price: 1300, color: "Navy", status: "Low Stock", img: "assets/images/shirt-navy.jpg" }
+        ];
+
+        let productCatalog = [];
+
+        // ==============================================================================
+        // 3. PAGE INIT
+        // ==============================================================================
+        document.addEventListener("DOMContentLoaded", function () {
+            // A. User profile
+            if (storedUser) {
+                let user = JSON.parse(storedUser);
+                let userNameEl = document.getElementById("userName");
+                let userEmailEl = document.getElementById("userEmail");
+                let userAvatarEl = document.getElementById("userAvatar");
+
+                if (userNameEl) userNameEl.innerText = user.name;
+                if (userEmailEl) userEmailEl.innerText = user.email + " • " + (user.city || "Dhaka, Bangladesh");
+
+                if (userAvatarEl && user.name) {
+                    let initials = user.name.split(" ").map(n => n[0]).join("").substring(0, 2).toUpperCase();
+                    userAvatarEl.innerText = initials;
+                }
+            }
+
+            // B. Orders
+            loadOrdersTable();
+
+            // C. Product catalog
+            loadProductCatalog();
+
+            // D. Logout
+            let logoutBtn = document.getElementById("logoutBtn");
+            if (logoutBtn) {
+                logoutBtn.onclick = function () {
+                    localStorage.removeItem("combo_auth_user");
+                    alert("You have logged out successfully.");
+                    window.location.href = "login.html";
+                };
+            }
+        });
+
+        // ==============================================================================
+        // 4. ORDERS TABLE
+        // ==============================================================================
+        function loadOrdersTable() {
+            let savedOrders = localStorage.getItem("combo_orders");
+            let orders = savedOrders ? JSON.parse(savedOrders) : [];
+            let tableBody = document.getElementById("ordersTableBody");
+            let statTotalOrders = document.getElementById("statTotalOrders");
+
+            if (statTotalOrders) {
+                statTotalOrders.innerText = 3 + orders.length;
+            }
+
+            if (orders.length > 0 && tableBody) {
+                let newRowsHtml = "";
+
+                for (let i = 0; i < orders.length; i++) {
+                    let ord = orders[i];
+                    let itemsDesc = [];
+
+                    if (ord.bundles && ord.bundles.length > 0) {
+                        for (let b = 0; b < ord.bundles.length; b++) {
+                            itemsDesc.push(ord.bundles[b].items.join(", "));
+                        }
+                    }
+
+                    newRowsHtml += "<tr>" +
+                        "<td><span class='order-id-badge'>#" + ord.orderId + "</span></td>" +
+                        "<td><strong>" + (ord.bundles[0] ? ord.bundles[0].tierName : "Custom Combo") + "</strong></td>" +
+                        "<td>" + (itemsDesc.join(" | ") || "Bundle Pack") + " (Date: " + ord.date + ")</td>" +
+                        "<td><strong>" + ord.total + "</strong></td>" +
+                        "<td><span class='status-badge processing'>" + ord.status + "</span></td>" +
+                        "</tr>";
+                }
+
+                tableBody.innerHTML = newRowsHtml + tableBody.innerHTML;
+            }
+        }
+
+        // ==============================================================================
+        // 5. PRODUCT CATALOG: LOAD + RENDER
+        // ==============================================================================
+        function loadProductCatalog() {
+            let saved = localStorage.getItem("combo_products");
+            if (saved) {
+                try {
+                    productCatalog = JSON.parse(saved);
+                } catch (err) {
+                    productCatalog = DEFAULT_CATALOG.slice();
+                }
+            } else {
+                productCatalog = DEFAULT_CATALOG.slice();
+                localStorage.setItem("combo_products", JSON.stringify(productCatalog));
+            }
+            renderProductCatalogTable();
+        }
+
+        function renderProductCatalogTable() {
+            let tableBody = document.getElementById("productTableBody");
+            let badge = document.getElementById("totalProductsBadge");
+
+            if (badge) {
+                badge.innerText = productCatalog.length + " Products Active";
+            }
+
+            if (!tableBody) return;
+
+            if (productCatalog.length === 0) {
+                tableBody.innerHTML = "<tr><td colspan='7' style='text-align: center; padding: 24px; color: #71717A;'>No products found in catalog. Upload a product using the form.</td></tr>";
+                return;
+            }
+
+            let html = "";
+            for (let i = 0; i < productCatalog.length; i++) {
+                let p = productCatalog[i];
+
+                let stockClass = "badge-stock-in";
+                if (p.status === "Low Stock") stockClass = "badge-stock-low";
+                if (p.status === "Out of Stock") stockClass = "badge-stock-out";
+
+                html += "<tr>" +
+                    "<td><img src='" + p.img + "' alt='" + p.name + "' class='crud-thumb-img' onerror=\"this.src='assets/images/shirt-maroon.jpg'\"></td>" +
+                    "<td><strong>" + p.name + "</strong></td>" +
+                    "<td>" + p.category + "</td>" +
+                    "<td><strong style='color: #6B1426;'>৳ " + Number(p.price).toLocaleString() + "</strong></td>" +
+                    "<td>" + p.color + "</td>" +
+                    "<td><span class='status-badge " + stockClass + "'>" + p.status + "</span></td>" +
+                    "<td style='text-align: center;'>" +
+                    "<button type='button' class='btn-crud-edit' onclick='editProduct(" + i + ")'>✏️ Edit</button>" +
+                    "<button type='button' class='btn-crud-delete' onclick='deleteProduct(" + i + ")'>🗑️ Delete</button>" +
+                    "</td>" +
+                    "</tr>";
+            }
+
+            tableBody.innerHTML = html;
+        }
+
+        // ==============================================================================
+        // 6. PRODUCT SUBMIT — Add / Edit (with image file support)
+        // ==============================================================================
+        function handleProductSubmit(e) {
+            e.preventDefault();
+
+            let editIndex = parseInt(document.getElementById("editProductIndex").value, 10);
+            let fileInput = document.getElementById("prodImage");
+
+            // Keep old image in edit mode if no new file selected
+            let fallbackImg = (editIndex >= 0 && productCatalog[editIndex] && productCatalog[editIndex].img)
+                ? productCatalog[editIndex].img
+                : "assets/images/shirt-maroon.jpg";
+
+            if (fileInput && fileInput.files && fileInput.files[0]) {
+                let reader = new FileReader();
+                reader.onload = function (ev) {
+                    finishProductSubmit(ev.target.result);
+                };
+                reader.onerror = function () {
+                    alert("Image could not be read. Using default image.");
+                    finishProductSubmit(fallbackImg);
+                };
+                reader.readAsDataURL(fileInput.files[0]);
+            } else {
+                finishProductSubmit(fallbackImg);
+            }
+        }
+
+        function finishProductSubmit(img) {
+            let name = document.getElementById("prodName").value.trim();
+            let category = document.getElementById("prodCategory").value;
+            let price = parseInt(document.getElementById("prodPrice").value, 10);
+            let color = document.getElementById("prodColor").value;
+            let status = document.getElementById("prodStock").value;
+            let editIndex = parseInt(document.getElementById("editProductIndex").value, 10);
+
+            if (name === "" || isNaN(price) || price <= 0) {
+                alert("Please enter a valid product name and price.");
+                return;
+            }
+
+            let productItem = {
+                name: name,
+                category: category,
+                price: price,
+                color: color,
+                status: status,
+                img: img
+            };
+
+            if (editIndex === -1) {
+                productCatalog.push(productItem);
+                alert("✅ Product '" + name + "' uploaded successfully!");
+            } else {
+                productCatalog[editIndex] = productItem;
+                alert("✅ Product '" + name + "' updated successfully!");
+            }
+
+            localStorage.setItem("combo_products", JSON.stringify(productCatalog));
+            cancelProductEdit();
+            renderProductCatalogTable();
+        }
+
+        // ==============================================================================
+        // 7. EDIT / CANCEL / DELETE / RESET
+        // ==============================================================================
+        function editProduct(index) {
+            let item = productCatalog[index];
+            if (!item) return;
+
+            document.getElementById("prodName").value = item.name;
+            document.getElementById("prodCategory").value = item.category;
+            document.getElementById("prodPrice").value = item.price;
+            document.getElementById("prodColor").value = item.color;
+            document.getElementById("prodStock").value = item.status;
+
+            let preview = document.getElementById("formImagePreview");
+            if (preview) preview.src = item.img || "assets/images/shirt-maroon.jpg";
+
+            let fileInput = document.getElementById("prodImage");
+            if (fileInput) fileInput.value = ""; // reset file chooser
+
+            document.getElementById("editProductIndex").value = index;
+            document.getElementById("crudFormHeading").innerText = "✏️ Edit Product (#" + (index + 1) + ")";
+            document.getElementById("btnSubmitProduct").innerText = "💾 Save Changes";
+            document.getElementById("btnCancelEdit").style.display = "inline-block";
+
+            document.getElementById("productForm").scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+
+        function cancelProductEdit() {
+            document.getElementById("productForm").reset();
+            document.getElementById("editProductIndex").value = "-1";
+            document.getElementById("crudFormHeading").innerText = "➕ Upload New Product";
+            document.getElementById("btnSubmitProduct").innerText = "➕ Upload Product";
+            document.getElementById("btnCancelEdit").style.display = "none";
+
+            let preview = document.getElementById("formImagePreview");
+            if (preview) preview.src = "assets/images/shirt-maroon.jpg";
+        }
+
+        function deleteProduct(index) {
+            let item = productCatalog[index];
+            if (!item) return;
+
+            if (confirm("Are you sure you want to delete '" + item.name + "'?")) {
+                productCatalog.splice(index, 1);
+                localStorage.setItem("combo_products", JSON.stringify(productCatalog));
+                alert("🗑️ Product deleted successfully!");
+                renderProductCatalogTable();
+                cancelProductEdit();
+            }
+        }
+
+        function resetDefaultProducts() {
+            if (confirm("Reset catalog back to initial default products?")) {
+                productCatalog = DEFAULT_CATALOG.slice();
+                localStorage.setItem("combo_products", JSON.stringify(productCatalog));
+                renderProductCatalogTable();
+                cancelProductEdit();
+            }
+        }
+
+        // ==============================================================================
+        // 8. IMAGE PREVIEW (file input)
+        // ==============================================================================
+        function previewSelectedImage() {
+            let input = document.getElementById("prodImage");
+            let preview = document.getElementById("formImagePreview");
+            if (!input || !preview) return;
+
+            let file = input.files && input.files[0];
+            if (!file) return;
+
+            let reader = new FileReader();
+            reader.onload = function (e) {
+                preview.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+    </script>
+</body>
+
+</html>

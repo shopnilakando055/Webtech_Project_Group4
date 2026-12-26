@@ -1,0 +1,532 @@
+/* 1. Global Reset & Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Open Sans', Arial, sans-serif;
+    background-color: #FAF9F6;
+    color: #18181B;
+    line-height: 1.5;
+    min-width: 1200px;
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: #18181B;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    background: none;
+}
+
+/* 2. Header & Navigation */
+.navbar {
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #E7E5E4;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo-text {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #6B1426;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.icon-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid #E7E5E4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #18181B;
+    background-color: #FFFFFF;
+    transition: 0.2s ease;
+}
+
+.icon-btn:hover {
+    border-color: #6B1426;
+    color: #6B1426;
+    background-color: #FDF2F4;
+}
+
+.btn-dash-logout {
+    font-size: 14px;
+    font-weight: 700;
+    color: #18181B;
+    border: 1px solid #E7E5E4;
+    background-color: #FFFFFF;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.btn-dash-logout:hover {
+    background-color: #FEF2F2;
+    color: #DC2626;
+    border-color: #FECACA;
+}
+
+/* 3. Dashboard Core Layout & Components */
+
+.dashboard-layout {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+}
+
+/* Top Welcome Card */
+.dash-welcome-card {
+    background: linear-gradient(135deg, #5E1624 0%, #3B0D16 100%);
+    color: #FFFFFF;
+    border-radius: 16px;
+    padding: 36px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 10px 20px rgba(94, 22, 36, 0.2);
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.dash-user-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.dash-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background-color: #FFFFFF;
+    color: #6B1426;
+    font-size: 29px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.dash-greeting h1 {
+    font-size: 29px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.dash-greeting p {
+    font-size: 15px;
+    opacity: 0.85;
+    margin-top: 4px;
+}
+
+.dash-user-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 50px;
+    background-color: rgba(255, 255, 255, 0.2);
+    margin-top: 6px;
+    letter-spacing: 0.5px;
+}
+
+.dash-welcome-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-dash-action {
+    background-color: #FFFFFF;
+    color: #6B1426;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 12px 24px;
+    border-radius: 50px;
+    transition: 0.25s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-dash-action:hover {
+    background-color: #FAFAF9;
+    transform: translateY(-2px);
+}
+
+.btn-dash-logout {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: #FFFFFF;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 12px 20px;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    transition: 0.25s ease;
+}
+
+.btn-dash-logout:hover {
+    background-color: rgba(255, 255, 255, 0.25);
+}
+
+/* Stats Grid */
+.dash-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.stat-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E7E5E4;
+    border-radius: 10px;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    background-color: #FAFAF9;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.stat-data h3 {
+    font-size: 26px;
+    font-weight: 800;
+    color: #18181B;
+}
+
+.stat-data p {
+    font-size: 14px;
+    color: #71717A;
+    margin-top: 2px;
+}
+
+/* Main Dashboard Sections Container */
+.dash-content-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 32px;
+}
+
+.dash-panel {
+    background-color: #FFFFFF;
+    border: 1px solid #E7E5E4;
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.dash-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #F0EEEA;
+    padding-bottom: 16px;
+}
+
+.dash-panel-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: #18181B;
+}
+
+/* Order History Table */
+.order-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.order-table th {
+    text-align: left;
+    padding: 12px 14px;
+    color: #71717A;
+    font-weight: 600;
+    border-bottom: 1.5px solid #E7E5E4;
+    font-size: 14px;
+    text-transform: uppercase;
+}
+
+.order-table td {
+    padding: 16px 14px;
+    border-bottom: 1px solid #F0EEEA;
+    vertical-align: middle;
+}
+
+.order-id-badge {
+    font-weight: 700;
+    color: #6B1426;
+}
+
+.status-badge {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 50px;
+    display: inline-block;
+}
+
+.status-badge.delivered {
+    background-color: #DCFCE7;
+    color: #15803D;
+}
+
+.status-badge.processing {
+    background-color: #FEF9C3;
+    color: #854D0E;
+}
+
+/* Saved Combos Cards */
+.saved-combo-item {
+    border: 1px solid #E7E5E4;
+    border-radius: 10px;
+    padding: 16px;
+    background-color: #FAFAF9;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.saved-combo-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.saved-combo-header h4 {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.saved-combo-details {
+    font-size: 14px;
+    color: #71717A;
+    line-height: 1.4;
+}
+
+.saved-combo-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 10px;
+    border-top: 1px solid #F0EEEA;
+}
+
+.saved-combo-price {
+    font-weight: 800;
+    color: #18181B;
+}
+
+.btn-reorder {
+    font-size: 13px;
+    font-weight: 700;
+    color: #6B1426;
+    padding: 4px 12px;
+    border-radius: 50px;
+    border: 1px solid #F0CBD2;
+    background-color: #FFFFFF;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.btn-reorder:hover {
+    background-color: #6B1426;
+    color: #FFFFFF;
+}
+
+/* ==============================================
+           Product CRUD Management Styles (LG Screen)
+           ============================================== */
+.product-crud-section {
+    margin-top: 36px;
+}
+
+.product-crud-grid {
+    display: grid;
+    grid-template-columns: 370px 1fr;
+    gap: 28px;
+    align-items: start;
+}
+
+.crud-form-card {
+    background-color: #FAFAF9;
+    border: 1px solid #E7E5E4;
+    border-radius: 10px;
+    padding: 24px;
+}
+
+.form-group-crud {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.form-label-crud {
+    font-size: 14px;
+    font-weight: 700;
+    color: #18181B;
+}
+
+.crud-input {
+    padding: 10px 14px;
+    border: 1px solid #E7E5E4;
+    border-radius: 6px;
+    font-size: 14px;
+    background-color: #FFFFFF;
+    color: #18181B;
+    outline: none;
+    transition: 0.25s ease;
+    width: 100%;
+    font-family: 'Open Sans', Arial, sans-serif;
+}
+
+.crud-input:focus {
+    border-color: #6B1426;
+    box-shadow: 0 0 0 3px rgba(107, 20, 38, 0.1);
+}
+
+.crud-btn-primary {
+    background-color: #6B1426;
+    color: #FFFFFF;
+    border: none;
+    padding: 11px 18px;
+    font-weight: 700;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.25s ease;
+    font-size: 15px;
+}
+
+.crud-btn-primary:hover {
+    background-color: #540F1E;
+}
+
+.crud-btn-secondary {
+    background-color: #F3F4F6;
+    color: #374151;
+    border: 1px solid #D1D5DB;
+    padding: 7px 14px;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.25s ease;
+    font-size: 14px;
+}
+
+.crud-btn-secondary:hover {
+    background-color: #E5E7EB;
+}
+
+.crud-table-card {
+    border: 1px solid #E7E5E4;
+    border-radius: 10px;
+    background-color: #FFFFFF;
+    overflow: hidden;
+}
+
+.btn-crud-edit {
+    background-color: #EFF6FF;
+    color: #1D4ED8;
+    border: 1px solid #BFDBFE;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s ease;
+    margin-right: 6px;
+}
+
+.btn-crud-edit:hover {
+    background-color: #DBEAFE;
+}
+
+.btn-crud-delete {
+    background-color: #FEF2F2;
+    color: #DC2626;
+    border: 1px solid #FECACA;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.btn-crud-delete:hover {
+    background-color: #FEE2E2;
+}
+
+.crud-thumb-img {
+    width: 44px;
+    height: 44px;
+    border-radius: 6px;
+    object-fit: cover;
+    border: 1px solid #E7E5E4;
+    display: block;
+}
+
+.badge-stock-in {
+    background-color: #DCFCE7;
+    color: #15803D;
+}
+
+.badge-stock-low {
+    background-color: #FEF9C3;
+    color: #854D0E;
+}
+
+.badge-stock-out {
+    background-color: #FEE2E2;
+    color: #B91C1C;
+}

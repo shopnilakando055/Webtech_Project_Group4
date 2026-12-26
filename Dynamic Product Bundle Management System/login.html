@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign In / Register | COMBO Bundle Management</title>
+    <link rel="stylesheet" href="css/login.css" />
+    <!-- Google Fonts: Open Sans (Sans-Serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <!-- Simple Header -->
+    <header class="navbar">
+      <div class="nav-container">
+        <a href="index.html" class="brand-logo" aria-label="COMBO Homepage">
+          <span class="logo-text">COMBO</span>
+        </a>
+        <div class="nav-actions">
+          <a
+            href="index.html"
+            style="
+              font-size: 14px;
+              font-weight: 600;
+              color: #6b1426;
+              display: flex;
+              align-items: center;
+              gap: 6px;
+            "
+          >
+            &larr; Back to Shop
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Auth Form Container -->
+    <main class="auth-page-wrapper">
+      <div class="auth-card">
+        <div class="auth-header">
+          <span class="auth-logo">COMBO</span>
+          <h1 class="auth-title" id="authFormTitle">Welcome Back</h1>
+          <p class="auth-subtitle" id="authFormSubtitle">
+            Sign in to manage your custom bundles and track orders
+          </p>
+        </div>
+
+        <!-- Tabs: Sign In / Register -->
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab-btn active" id="tabSignIn">
+            Sign In
+          </button>
+          <button type="button" class="auth-tab-btn" id="tabSignUp">
+            Create Account
+          </button>
+        </div>
+
+        <!-- Sign In Form -->
+        <form
+          id="signInForm"
+          style="display: flex; flex-direction: column; gap: 16px"
+        >
+          <div class="form-group">
+            <label class="form-label" for="loginEmail">Email Address</label>
+            <input
+              type="email"
+              id="loginEmail"
+              class="form-input"
+              placeholder="name@example.com"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="loginPassword">Password</label>
+            <input
+              type="password"
+              id="loginPassword"
+              class="form-input"
+              placeholder="••••••••"
+              required
+            />
+          </div>
+
+          <div class="form-row-space">
+            <label class="remember-checkbox">
+              <input type="checkbox" checked />
+              <span>Remember me</span>
+            </label>
+            <a href="#" class="forgot-link">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="btn-auth-submit">
+            <span>Sign In</span>
+            &rarr;
+          </button>
+        </form>
+
+        <!-- Sign Up Form (Hidden by default) -->
+        <form
+          id="signUpForm"
+          style="display: none; flex-direction: column; gap: 16px"
+        >
+          <div class="form-group">
+            <label class="form-label" for="regName">Full Name</label>
+            <input
+              type="text"
+              id="regName"
+              class="form-input"
+              placeholder="e.g. Tanvir Ahmed"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="regEmail">Email Address</label>
+            <input
+              type="email"
+              id="regEmail"
+              class="form-input"
+              placeholder="name@example.com"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="regPassword">Password</label>
+            <input
+              type="password"
+              id="regPassword"
+              class="form-input"
+              placeholder="At least 6 characters"
+              required
+            />
+          </div>
+
+          <button type="submit" class="btn-auth-submit">
+            <span>Create Account</span>
+            &rarr;
+          </button>
+        </form>
+
+        <p class="auth-footer-text">
+          By continuing, you agree to COMBO's
+          <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.
+        </p>
+      </div>
+    </main>
+
+    <script>
+      // ==============================================================================
+      // Simple Raw Auth Script (Based on Topic 24 & 25 from Course Lab)
+      // ==============================================================================
+      document.addEventListener("DOMContentLoaded", function () {
+        let tabSignIn = document.getElementById("tabSignIn");
+        let tabSignUp = document.getElementById("tabSignUp");
+        let signInForm = document.getElementById("signInForm");
+        let signUpForm = document.getElementById("signUpForm");
+        let formTitle = document.getElementById("authFormTitle");
+        let formSubtitle = document.getElementById("authFormSubtitle");
+
+        // Switch to Sign In Tab
+        tabSignIn.onclick = function () {
+          tabSignIn.classList.add("active");
+          tabSignUp.classList.remove("active");
+          signInForm.style.display = "flex";
+          signUpForm.style.display = "none";
+          formTitle.innerText = "Welcome Back";
+          formSubtitle.innerText =
+            "Sign in to manage your custom bundles and track orders";
+        };
+
+        // Switch to Sign Up Tab
+        tabSignUp.onclick = function () {
+          tabSignUp.classList.add("active");
+          tabSignIn.classList.remove("active");
+          signUpForm.style.display = "flex";
+          signInForm.style.display = "none";
+          formTitle.innerText = "Create an Account";
+          formSubtitle.innerText =
+            "Join COMBO to save your custom bundles and unlock discounts";
+        };
+
+        // Sign In Submission Handler
+        signInForm.onsubmit = function (e) {
+          e.preventDefault();
+          let email = document.getElementById("loginEmail").value;
+          let password = document.getElementById("loginPassword").value;
+
+          // Input validation (Topic 25)
+          if (email.trim() === "" || password.trim() === "") {
+            alert("Please fill both email and password fields.");
+            return;
+          }
+
+          loginUser(email, email.split("@")[0]);
+        };
+
+        // Sign Up Submission Handler
+        signUpForm.onsubmit = function (e) {
+          e.preventDefault();
+          let name = document.getElementById("regName").value;
+          let email = document.getElementById("regEmail").value;
+          let password = document.getElementById("regPassword").value;
+
+          // Input validation (Topic 25)
+          if (
+            name.trim() === "" ||
+            email.trim() === "" ||
+            password.trim() === ""
+          ) {
+            alert("Please fill all required fields to register.");
+            return;
+          }
+
+          loginUser(email, name);
+        };
+
+        // Save user to localStorage and redirect (Topic 24 & 25)
+        function loginUser(email, name) {
+          let userObj = {
+            name: name || "Student User",
+            email: email,
+            phone: "+880 1712-345678",
+            city: "Dhaka, Bangladesh",
+            loggedInAt: new Date().toLocaleDateString(),
+          };
+
+          // Store in localStorage
+          localStorage.setItem("combo_auth_user", JSON.stringify(userObj));
+
+          alert("🎉 Welcome " + userObj.name + "! Login successful.");
+          window.location.href = "dashboard.html";
+        }
+      });
+    </script>
+  </body>
+</html>
